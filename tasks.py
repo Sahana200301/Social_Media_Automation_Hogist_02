@@ -1660,17 +1660,14 @@ def _post_media_to_instagram_graph_api(post_id: str, media_urls: List[str], medi
             logger.error(f"Post {post_id} not found in database")
             return {"ok": False, "error": "post_not_found"}
 
-        # post.status = 'posting_in_progress'
-        # post.posting_attempt_at = datetime.now(timezone.utc)
-        # db.commit()
-
+        media_type = media_type.lower().strip()
         success = False
         error_message = None
         media_id = None
 
         try:
             import asyncio
-            loop = asyncio.new_event_loop()
+            loop = asyncio.get_event_loop_policy().new_event_loop()
             asyncio.set_event_loop(loop)
 
             if is_facebook:
@@ -1678,7 +1675,6 @@ def _post_media_to_instagram_graph_api(post_id: str, media_urls: List[str], medi
                     post_media_to_facebook(media_urls, media_type, caption)
                 )
             else:
-                # Instagram posting logic
                 if media_type == 'carousel':
                     success, result = loop.run_until_complete(
                         post_carousel_to_instagram(media_urls, caption)
@@ -1694,27 +1690,19 @@ def _post_media_to_instagram_graph_api(post_id: str, media_urls: List[str], medi
 
             loop.close()
 
-            if success:
-                media_id = result
-            else:
-                error_message = result
+            media_id = result if success else None
+            error_message = None if success else result
 
-            # ✅ Record details only (don’t finalize status)
             post.media_id = media_id
             post.error_message = error_message
             post.updated_at = datetime.now(timezone.utc)
             db.commit()
 
-            # ✅ Clean up Cloudinary temp media if upload succeeded
             if success and post.cloudinary_public_ids:
                 cleanup_cloudinary_media.delay(post.cloudinary_public_ids)
 
-            # ✅ Return structured result for monitor verification
-            return {
-                "ok": bool(success),
-                "media_id": media_id,
-                "error": error_message,
-            }
+            return {"ok": success, "media_id": media_id, "error": error_message}
+
         except Exception as e:
             logger.exception(f"Error in posting task for post {post_id}: {e}")
             return {"ok": False, "error": str(e)}
@@ -1723,45 +1711,33 @@ def _post_media_to_instagram_graph_api(post_id: str, media_urls: List[str], medi
         db.close()
 
 
-async def post_media_immediately(media_urls: List[str], media_type: str, caption: str, is_facebook: bool = False) -> \
-Tuple[bool, str]:
-    """
-    Post media immediately (async) without Celery
-    Returns (success, media_id_or_error_message)
-    """
+async def post_media_immediately(media_urls: List[str], media_type: str, caption: str, is_facebook: bool = False) -> Tuple[bool, str]:
+    """Post media immediately (async) without Celery"""
     try:
+        media_type = media_type.lower().strip()
         logger.info(f"Posting {media_type} immediately to {'Facebook' if is_facebook else 'Instagram'}")
-
-        # Media URLs are already web-accessible, no need to convert to local paths
         logger.info(f"Using media URLs directly: {media_urls}")
 
-        try:
-            if is_facebook:
-                success, result = await post_media_to_facebook(media_urls, media_type, caption)
+        if is_facebook:
+            success, result = await post_media_to_facebook(media_urls, media_type, caption)
+        else:
+            if media_type == 'carousel':
+                success, result = await post_carousel_to_instagram(media_urls, caption)
+            elif media_type == 'reel':
+                success, result = await post_reel_to_instagram(media_urls[0], caption)
             else:
-                # Instagram posting
-                if media_type == 'carousel':
-                    success, result = await post_carousel_to_instagram(media_urls, caption)
-                elif media_type == 'reel':
-                    success, result = await post_reel_to_instagram(media_urls[0], caption)
-                else:  # image
-                    success, result = await post_photo_to_instagram(media_urls[0], caption)
+                success, result = await post_photo_to_instagram(media_urls[0], caption)
 
-            if success:
-                logger.info(f"✅ Posted successfully: {result}")
-                return True, result
-            else:
-                logger.error(f"❌ Posting failed: {result}")
-                return False, result
-
-        except Exception as post_error:
-            logger.error(f"Exception during posting: {post_error}", exc_info=True)
-            return False, str(post_error)
+        if success:
+            logger.info(f"✅ Posted successfully: {result}")
+            return True, result
+        else:
+            logger.error(f"❌ Posting failed: {result}")
+            return False, result
 
     except Exception as e:
         logger.error(f"Error in post_media_immediately: {e}", exc_info=True)
         return False, str(e)
-
 
 # Make sure all required functions are explicitly exported
 __all__ = [
