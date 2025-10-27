@@ -1507,7 +1507,7 @@ async def create_post(post_data: PostCreate, background_tasks: BackgroundTasks, 
                       db: Session = Depends(get_db)):
     """Create and schedule/post immediately with IST timezone support"""
     try:
-        # ✅ Step 1: Verify session
+        # Step 1: Verify session
         if not mongodb.verify_session(session_id):
             raise HTTPException(status_code=401, detail="Invalid or expired session")
 
@@ -1517,7 +1517,7 @@ async def create_post(post_data: PostCreate, background_tasks: BackgroundTasks, 
         IST = pytz.timezone('Asia/Kolkata')
         logger.info(f"Creating post: {post_data.media_type} for {post_data.platform}, immediate={post_data.immediate}")
 
-        # ✅ Step 2: Convert local media paths to Cloudinary URLs before posting
+        # Step 2: Convert local media paths to Cloudinary URLs
         processed_media_urls = []
         processed_cloudinary_ids = []
 
@@ -1528,7 +1528,7 @@ async def create_post(post_data: PostCreate, background_tasks: BackgroundTasks, 
                     if not os.path.exists(local_path):
                         raise FileNotFoundError(f"Media not found: {local_path}")
 
-                    # Upload to Cloudinary (choose type dynamically)
+                    # Upload to Cloudinary
                     resource_type = "video" if post_data.media_type in ["video", "reel"] else "image"
                     upload_result = cloudinary.uploader.upload(
                         local_path,
@@ -1544,19 +1544,23 @@ async def create_post(post_data: PostCreate, background_tasks: BackgroundTasks, 
 
                     processed_media_urls.append(secure_url)
                     processed_cloudinary_ids.append(public_id)
-                    logger.info(f"✅ Uploaded to Cloudinary: {secure_url}")
+                    logger.info(f"Uploaded to Cloudinary: {secure_url}")
                 else:
                     # Already a public URL
                     processed_media_urls.append(media_url)
+                    if post_data.cloudinary_public_ids and len(post_data.cloudinary_public_ids) > len(
+                            processed_cloudinary_ids):
+                        processed_cloudinary_ids.append(post_data.cloudinary_public_ids[len(processed_cloudinary_ids)])
             except Exception as e:
-                logger.error(f"⚠️ Error uploading {media_url}: {e}")
+                logger.error(f"Error uploading {media_url}: {e}")
                 raise HTTPException(status_code=500, detail=f"Error uploading media: {e}")
 
+        # Update post_data with processed URLs
         post_data.media_urls = processed_media_urls
         if not post_data.cloudinary_public_ids:
             post_data.cloudinary_public_ids = processed_cloudinary_ids
 
-        # ✅ Step 3: Parse scheduled time (keep your existing logic)
+        # Step 3: Parse scheduled time
         try:
             scheduled_datetime = datetime.fromisoformat(post_data.scheduled_time.replace('Z', '+00:00'))
 
@@ -1571,51 +1575,226 @@ async def create_post(post_data: PostCreate, background_tasks: BackgroundTasks, 
             logger.error(f"Invalid datetime format: {post_data.scheduled_time}")
             raise HTTPException(status_code=400, detail=f"Invalid datetime format: {ve}")
 
-        # ✅ Step 4: Handle immediate/scheduled logic (unchanged)
+        # Step 4: Determine if immediate or scheduled
         current_time = datetime.now(timezone.utc)
         time_diff = (scheduled_datetime - current_time).total_seconds()
         is_immediate = post_data.immediate or time_diff <= 120
         logger.info(f"Time difference: {time_diff}s, Is immediate: {is_immediate}")
 
-        # ✅ Step 5: Determine platforms
+        # Step 5: Determine platforms
         platforms = ["Instagram", "Facebook"] if post_data.platform == "Both" else [post_data.platform]
-        platform_display = post_data.platform if post_data.platform != "Both" else "Both"
+        platform_display = post_data.platform
 
         created_posts = []
         posted_media_ids = []
 
-        # ✅ Step 6: Loop through platforms (no change from your original)
+        # Step 6: Process each platform
         for target_platform in platforms:
             is_facebook = target_platform == "Facebook"
 
             if is_immediate:
-                from tasks import post_media_immediately
-                success, media_id_or_error = await post_media_immediately(
+                # IMMEDIATE POSTING
+                logger.info(f"Attempting immediate post to {target_platform}...")
+
+                try:
+                    from tasks import post_media_immediately
+
+                    success, media_id_or_error = await post_media_immediately(
+                        media_urls=post_data.media_urls,
+                        media_type=post_data.media_type,
+                        caption=post_data.caption,
+                        is_facebook=is_facebook
+                    )
+
+                    if success:
+                        logger.info(f"Successfully posted to {target_platform}: {media_id_or_error}")
+                        posted_media_ids.append(media_id_or_error)
+
+                        # Create post record with 'posted' status
+                        post_record = ScheduledPost(
+                            media_urls=post_data.media_urls,
+                            media_type=post_data.media_type,
+                            caption=post_data.caption,
+                            scheduled_time=current_time,
+                            username=post_data.username,
+                            status='posted',
+                            cloudinary_public_ids=post_data.cloudinary_public_ids,
+                            is_facebook=is_facebook,
+                            platforms=platform_display,
+                            media_id=media_id_or_error,
+                            posting_attempt_at=current_time
+                        )
+
+                        db.add(post_record)
+                        db.commit()
+                        db.refresh(post_record)
+
+                        created_posts.append(post_record.to_dict())
+
+                        # Create success notification
+                        try:
+                            create_user_notification(
+                                user_id,
+                                "success",
+                                f"Post published successfully to {target_platform}!"
+                            )
+                        except Exception as notif_error:
+                            logger.error(f"Failed to create notification: {notif_error}")
+                    else:
+                        logger.error(f"Failed to post to {target_platform}: {media_id_or_error}")
+
+                        # Create post record with 'failed' status
+                        post_record = ScheduledPost(
+                            media_urls=post_data.media_urls,
+                            media_type=post_data.media_type,
+                            caption=post_data.caption,
+                            scheduled_time=current_time,
+                            username=post_data.username,
+                            status='failed',
+                            cloudinary_public_ids=post_data.cloudinary_public_ids,
+                            is_facebook=is_facebook,
+                            platforms=platform_display,
+                            error_message=str(media_id_or_error),
+                            posting_attempt_at=current_time
+                        )
+
+                        db.add(post_record)
+                        db.commit()
+                        db.refresh(post_record)
+
+                        created_posts.append(post_record.to_dict())
+
+                        # Create error notification
+                        try:
+                            create_user_notification(
+                                user_id,
+                                "error",
+                                f"Failed to post to {target_platform}: {media_id_or_error}"
+                            )
+                        except Exception as notif_error:
+                            logger.error(f"Failed to create notification: {notif_error}")
+
+                except Exception as post_error:
+                    logger.error(f"Exception posting to {target_platform}: {post_error}", exc_info=True)
+
+                    # Create post record with 'failed' status
+                    post_record = ScheduledPost(
+                        media_urls=post_data.media_urls,
+                        media_type=post_data.media_type,
+                        caption=post_data.caption,
+                        scheduled_time=current_time,
+                        username=post_data.username,
+                        status='failed',
+                        cloudinary_public_ids=post_data.cloudinary_public_ids,
+                        is_facebook=is_facebook,
+                        platforms=platform_display,
+                        error_message=str(post_error),
+                        posting_attempt_at=current_time
+                    )
+
+                    db.add(post_record)
+                    db.commit()
+                    db.refresh(post_record)
+
+                    created_posts.append(post_record.to_dict())
+            else:
+                # SCHEDULED POSTING - THIS IS THE KEY FIX
+                logger.info(f"Scheduling post for {target_platform} at {scheduled_datetime}")
+
+                # Create post record with 'scheduled' status
+                post_record = ScheduledPost(
                     media_urls=post_data.media_urls,
                     media_type=post_data.media_type,
                     caption=post_data.caption,
-                    is_facebook=is_facebook
-                )
-
-                # ✅ Keep same notification and DB logic
-                # (no change from your existing block)
-                # ...
-            else:
-                # Schedule for later (same as before)
-                task = schedule_instagram_post.delay(
-                    media_url=post_data.media_urls,
-                    media_type=post_data.media_type,
-                    caption=post_data.caption,
-                    scheduled_time_str=scheduled_datetime.isoformat(),
+                    scheduled_time=scheduled_datetime,
                     username=post_data.username,
-                    cloudinary_public_id=post_data.cloudinary_public_ids,
-                    is_facebook=is_facebook
+                    status='scheduled',
+                    cloudinary_public_ids=post_data.cloudinary_public_ids,
+                    is_facebook=is_facebook,
+                    platforms=platform_display
                 )
-                # (rest unchanged)
 
-        # ✅ Return same JSON structure
-        # (unchanged below this line)
-        # ...
+                db.add(post_record)
+                db.commit()
+                db.refresh(post_record)
+
+                # THIS IS THE CRITICAL PART - Schedule the Celery task with ETA
+                try:
+                    from tasks import _post_media_to_instagram_graph_api
+
+                    # Calculate ETA (Estimated Time of Arrival) for Celery
+                    eta = scheduled_datetime
+                    if eta <= datetime.now(timezone.utc):
+                        eta = datetime.now(timezone.utc) + timedelta(seconds=10)
+
+                    logger.info(f"Scheduling Celery task for {eta}")
+
+                    # Schedule the task with apply_async
+                    task = _post_media_to_instagram_graph_api.apply_async(
+                        args=[
+                            post_record.id,
+                            post_data.media_urls,
+                            post_data.media_type,
+                            post_data.caption,
+                            post_data.username,
+                            is_facebook
+                        ],
+                        eta=eta  # This tells Celery WHEN to run the task
+                    )
+
+                    # Update post record with task ID
+                    post_record.celery_task_id = task.id
+                    db.commit()
+
+                    created_posts.append(post_record.to_dict())
+                    logger.info(f"Created scheduled post {post_record.id} for {target_platform} with task {task.id}")
+
+                    # Create notification for scheduled post
+                    try:
+                        scheduled_time_ist = scheduled_datetime.astimezone(IST).strftime('%B %d, %Y at %I:%M %p IST')
+                        create_user_notification(
+                            user_id,
+                            "info",
+                            f"Post scheduled for {scheduled_time_ist} on {target_platform}"
+                        )
+                    except Exception as notif_error:
+                        logger.error(f"Failed to create notification: {notif_error}")
+
+                except Exception as schedule_error:
+                    logger.error(f"Failed to schedule task: {schedule_error}", exc_info=True)
+
+                    # Update post status to failed
+                    post_record.status = 'failed'
+                    post_record.error_message = f"Failed to schedule: {str(schedule_error)}"
+                    db.commit()
+
+                    created_posts.append(post_record.to_dict())
+
+        # Step 7: Return response
+        if is_immediate:
+            success_count = len(posted_media_ids)
+            total_count = len(platforms)
+
+            if success_count == total_count:
+                message = f"Post(s) published successfully to {platform_display}!"
+            elif success_count > 0:
+                message = f"Partially published: {success_count}/{total_count} platforms succeeded"
+            else:
+                message = f"Failed to publish to {platform_display}"
+        else:
+            scheduled_time_ist = scheduled_datetime.astimezone(IST).strftime('%B %d, %Y at %I:%M %p IST')
+            message = f"Post(s) scheduled successfully for {scheduled_time_ist} on {platform_display}"
+
+        return {
+            "message": message,
+            "posts": created_posts,
+            "total_posts": len(created_posts),
+            "scheduled_time_ist": scheduled_datetime.astimezone(IST).strftime(
+                '%Y-%m-%d %I:%M %p IST') if not is_immediate else None,
+            "immediate": is_immediate,
+            "success_count": len(posted_media_ids) if is_immediate else len(created_posts),
+            "timestamp": datetime.now(timezone.utc).isoformat()
+        }
 
     except HTTPException:
         raise
@@ -2026,7 +2205,7 @@ async def generate_captions_direct(
             if additional_text:
                 caption["text"] += additional_text
 
-        logger.info(f"✅ Generated {len(captions)} captions successfully")
+        logger.info(f"Generated {len(captions)} captions successfully")
         return {"captions": captions}
 
     except Exception as e:
@@ -2965,7 +3144,7 @@ async def send_email_campaign(
         logger.error(f"Error sending campaign: {e}")
         return {
             "success": False,
-            "message": f"❌ Campaign failed: {str(e)}",
+            "message": f"Campaign failed: {str(e)}",
             "details": "Please check your configuration and try again"
         }
 
@@ -3128,7 +3307,7 @@ def process_html_content_with_images(html_content: str, images: List[dict] = Non
                         processed_content,
                         flags=re.IGNORECASE | re.DOTALL
                     )
-                    logger.info(f"✅ Replaced flyer section with image: {url}")
+                    logger.info(f"Replaced flyer section with image: {url}")
                     break
         else:
             # Regular image sections (top, middle, bottom) - use table-based structure
@@ -3166,7 +3345,7 @@ def process_html_content_with_images(html_content: str, images: List[dict] = Non
                     processed_content,
                     flags=re.IGNORECASE | re.DOTALL
                 )
-                logger.info(f"✅ Replaced {position} section with image: {url}")
+                logger.info(f"Replaced {position} section with image: {url}")
                 break  # Break after first successful replacement for this position
 
     return processed_content

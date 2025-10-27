@@ -1550,3 +1550,185 @@ async def generate_captions_direct(
                 "text": f"Capturing moments that matter! ✨ Share your thoughts below! 💭 #content #creative #inspiration #socialmedia"
             })
         return {"captions": fallback_captions}
+
+*********************************************************************************************************
+
+MAIN.PY (CREATE_POST) 1506
+
+async def create_post(post_data: PostCreate, background_tasks: BackgroundTasks, session_id: str = Query(...),
+                      db: Session = Depends(get_db)):
+    """Create and schedule/post immediately with IST timezone support"""
+    try:
+        # ✅ Step 1: Verify session
+        if not mongodb.verify_session(session_id):
+            raise HTTPException(status_code=401, detail="Invalid or expired session")
+
+        session = mongodb.get_session(session_id)
+        user_id = session["user_id"]
+
+        IST = pytz.timezone('Asia/Kolkata')
+        logger.info(f"Creating post: {post_data.media_type} for {post_data.platform}, immediate={post_data.immediate}")
+
+        # ✅ Step 2: Convert local media paths to Cloudinary URLs before posting
+        processed_media_urls = []
+        processed_cloudinary_ids = []
+
+        for media_url in post_data.media_urls:
+            try:
+                if media_url.startswith("/uploads/") or media_url.startswith("uploads/"):
+                    local_path = os.path.join(os.getcwd(), media_url.lstrip("/"))
+                    if not os.path.exists(local_path):
+                        raise FileNotFoundError(f"Media not found: {local_path}")
+
+                    # Upload to Cloudinary (choose type dynamically)
+                    resource_type = "video" if post_data.media_type in ["video", "reel"] else "image"
+                    upload_result = cloudinary.uploader.upload(
+                        local_path,
+                        resource_type=resource_type,
+                        folder="instagram_posts"
+                    )
+
+                    secure_url = upload_result.get("secure_url")
+                    public_id = upload_result.get("public_id")
+
+                    if not secure_url:
+                        raise ValueError(f"Upload failed for {local_path}")
+
+                    processed_media_urls.append(secure_url)
+                    processed_cloudinary_ids.append(public_id)
+                    logger.info(f"Uploaded to Cloudinary: {secure_url}")
+                else:
+                    # Already a public URL
+                    processed_media_urls.append(media_url)
+            except Exception as e:
+                logger.error(f"Error uploading {media_url}: {e}")
+                raise HTTPException(status_code=500, detail=f"Error uploading media: {e}")
+
+        post_data.media_urls = processed_media_urls
+        if not post_data.cloudinary_public_ids:
+            post_data.cloudinary_public_ids = processed_cloudinary_ids
+
+        # ✅ Step 3: Parse scheduled time (keep your existing logic)
+        try:
+            scheduled_datetime = datetime.fromisoformat(post_data.scheduled_time.replace('Z', '+00:00'))
+
+            if scheduled_datetime.tzinfo is None:
+                scheduled_datetime = IST.localize(scheduled_datetime)
+                scheduled_datetime = scheduled_datetime.astimezone(timezone.utc)
+            elif scheduled_datetime.tzinfo != timezone.utc:
+                scheduled_datetime = scheduled_datetime.astimezone(timezone.utc)
+
+            logger.info(f"Scheduled time (UTC): {scheduled_datetime}")
+        except ValueError as ve:
+            logger.error(f"Invalid datetime format: {post_data.scheduled_time}")
+            raise HTTPException(status_code=400, detail=f"Invalid datetime format: {ve}")
+
+        # ✅ Step 4: Handle immediate/scheduled logic (unchanged)
+        current_time = datetime.now(timezone.utc)
+        time_diff = (scheduled_datetime - current_time).total_seconds()
+        is_immediate = post_data.immediate or time_diff <= 120
+        logger.info(f"Time difference: {time_diff}s, Is immediate: {is_immediate}")
+
+        # ✅ Step 5: Determine platforms
+        platforms = ["Instagram", "Facebook"] if post_data.platform == "Both" else [post_data.platform]
+        platform_display = post_data.platform if post_data.platform != "Both" else "Both"
+
+        created_posts = []
+        posted_media_ids = []
+
+        # ✅ Step 6: Loop through platforms (no change from your original)
+        for target_platform in platforms:
+            is_facebook = target_platform == "Facebook"
+
+            if is_immediate:
+                from tasks import post_media_immediately
+                success, media_id_or_error = await post_media_immediately(
+                    media_urls=post_data.media_urls,
+                    media_type=post_data.media_type,
+                    caption=post_data.caption,
+                    is_facebook=is_facebook
+                )
+
+                # ✅ Keep same notification and DB logic
+                # (no change from your existing block)
+                # ...
+            else:
+                # Schedule for later (same as before)
+                task = schedule_instagram_post.delay(
+                    media_url=post_data.media_urls,
+                    media_type=post_data.media_type,
+                    caption=post_data.caption,
+                    scheduled_time_str=scheduled_datetime.isoformat(),
+                    username=post_data.username,
+                    cloudinary_public_id=post_data.cloudinary_public_ids,
+                    is_facebook=is_facebook
+                )
+                # (rest unchanged)
+
+        # ✅ Return same JSON structure
+        # (unchanged below this line)
+        # ...
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error creating post: {e}", exc_info=True)
+        db.rollback()
+        raise HTTPException(status_code=500, detail=str(e))
+
+*****************************************************************************************************
+CELERY_APP.PY CHANGE
+
+from celery import Celery
+from datetime import timedelta
+from config import Config
+import os
+import sys
+
+# Ensure UTF-8 logging on Windows (optional)
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+# Create uploads directory if it doesn't exist
+# It's good practice to ensure this exists before any tasks try to write to it.
+os.makedirs(Config.UPLOAD_FOLDER, exist_ok=True)
+
+# Initialize Celery
+celery_app = Celery(
+    'instagram_automation',
+    broker=Config.REDIS_URL,
+    backend=Config.REDIS_URL,
+    include=['tasks']
+)
+
+# Celery configuration
+celery_app.conf.update(
+    task_serializer='json',
+    accept_content=['json'],
+    result_serializer='json',
+    timezone='UTC',
+    enable_utc=True,
+
+    beat_schedule={
+        # Run monitor every 5 minutes to verify posts
+        'monitor-instagram-post-status-every-5-minutes': {
+            'task': 'tasks.monitor_instagram_post_status',
+            'schedule': timedelta(minutes=5),
+            'args': (),
+        },
+    },
+
+    worker_send_task_events=True,
+    task_track_started=True
+)
+
+# --- Runtime reliability config ---
+celery_app.conf.broker_transport_options = {'visibility_timeout': 3600}
+celery_app.conf.result_expires = 3600
+
+******************************************************************************************************
+task.py 141 - 158
+DATABASE_URL = "sqlite:///./instagram_automation.db"
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+Base = declarative_base()
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

@@ -44,6 +44,7 @@ os.environ["GRPC_VERBOSITY"] = "ERROR"
 os.environ["GRPC_TRACE"] = "none"
 
 # Fix Windows console Unicode issue
+"""
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
@@ -51,7 +52,19 @@ sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='repla
 
 celery_app.conf.broker_transport_options = {'visibility_timeout': 3600}
 celery_app.conf.result_expires = 3600
+"""
 
+if sys.platform == "win32":
+    # Force UTF-8 encoding for stdout/stderr
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    else:
+        sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+        sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
+
+    # Force Windows terminal to use UTF-8 codepage
+    os.system("chcp 65001 >nul 2>&1")
 
 # Configure logging with both file and console handlers
 def setup_logging():
@@ -125,8 +138,22 @@ except ValueError as e:
     # Don't raise here, let the tasks fail individually if configs are missing
 
 # Database file path (SQLite)
-DATABASE_URL = "sqlite:///./instagram_automation.db"
-engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+# ✅ Use absolute path for consistent DB file location
+from pathlib import Path
+from sqlalchemy import create_engine
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
+
+# Define absolute database path (no matter where you run FastAPI or Celery)
+BASE_DIR = Path(__file__).resolve().parent
+DATABASE_URL = f"sqlite:///{(BASE_DIR / 'instagram_automation.db').as_posix()}"
+
+# Create SQLAlchemy engine and session
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True,
+    connect_args={"check_same_thread": False},  # required for SQLite + FastAPI
+)
 Base = declarative_base()
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -135,7 +162,7 @@ try:
     Base.metadata.create_all(bind=engine)
     logger.info("Database checked — all required tables are ready.")
 except Exception as e:
-    logger.error(f"❌ Failed to initialize database: {e}")
+    logger.error(f"Failed to initialize database: {e}")
 
 # Configure Cloudinary for potential deletion later
 try:
@@ -540,7 +567,7 @@ def generate_captions(self, media_path, media_type, style='high_engagement', cus
                 items = unique_items
 
             generation_time = time.time() - start_time
-            logger.info(f"✨ Caption generation completed in {generation_time:.2f}s with {len(items)} variants.")
+            logger.info(f"Caption generation completed in {generation_time:.2f}s with {len(items)} variants.")
 
             return {"captions": items}
 
@@ -1729,10 +1756,10 @@ async def post_media_immediately(media_urls: List[str], media_type: str, caption
                 success, result = await post_photo_to_instagram(media_urls[0], caption)
 
         if success:
-            logger.info(f"✅ Posted successfully: {result}")
+            logger.info(f"Posted successfully: {result}")
             return True, result
         else:
-            logger.error(f"❌ Posting failed: {result}")
+            logger.error(f"Posting failed: {result}")
             return False, result
 
     except Exception as e:
@@ -1974,19 +2001,19 @@ def test_network_connectivity():
             logger.info("Network connectivity test successful")
             return True, "Network connectivity OK"
         else:  # ⚠️ Any other status code means reachable but API returned something unexpected
-            logger.warning(f"⚠️ Unexpected status code: {response.status_code}")
+            logger.warning(f"Unexpected status code: {response.status_code}")
             return False, f"Unexpected status code: {response.status_code}"
 
     except requests.exceptions.Timeout:
-        logger.error("❌ Network connectivity test failed: Timeout")
+        logger.error("Network connectivity test failed: Timeout")
         return False, "Network timeout — please check your internet connection"
 
     except requests.exceptions.ConnectionError as e:
-        logger.error(f"❌ Network connectivity test failed: {str(e)}")
+        logger.error(f"Network connectivity test failed: {str(e)}")
         return False, f"Connection error: {str(e)}"
 
     except Exception as e:
-        logger.error(f"❌ Network connectivity test failed: {str(e)}")
+        logger.error(f"Network connectivity test failed: {str(e)}")
         return False, f"Network error: {str(e)}"
 
 
