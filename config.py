@@ -159,3 +159,13 @@ class Config:
     def get_effective_facebook_token(cls):
         """Get the effective Facebook token (can be same as Instagram token)"""
         return cls.FACEBOOK_PAGE_ACCESS_TOKEN or cls.INSTAGRAM_ACCESS_TOKEN
+
+    @classmethod
+    def get_sqlite_url(cls):
+        """Return full SQLite URL for SQLAlchemy"""
+        import os
+        db_path = os.getenv('DATABASE_PATH', 'social_media_assistant.db')
+        db_path = os.path.abspath(db_path)
+        full_url = f"sqlite:///{db_path}"
+        print(f"✅ Using SQLite DB at: {full_url}")
+        return full_url

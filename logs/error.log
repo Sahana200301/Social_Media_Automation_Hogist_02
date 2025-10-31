@@ -37653,3 +37653,9 @@ Traceback (most recent call last):
   File "C:\code_pycharm\Social_Media_Automation_Hogist\tasks.py", line 446, in generate_captions
     raise ValueError(f"Media file not found: {path}")
 ValueError: Media file not found: https://res.cloudinary.com/datwmpays/image/upload/v1760869926/instagram_posts/ruhinkzmfhihc3l15jsa.png
+2025-10-30 16:48:48,503 - tasks - ERROR - Missing required configuration(s): GEMINI_API_KEY, INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_BUSINESS_ACCOUNT_ID, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
+2025-10-30 16:48:48,504 - tasks - ERROR - Configuration validation failed: Missing required configuration(s): GEMINI_API_KEY, INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_BUSINESS_ACCOUNT_ID, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
+2025-10-30 16:48:59,039 - tasks - ERROR - Missing required configuration(s): GEMINI_API_KEY, INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_BUSINESS_ACCOUNT_ID, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
+2025-10-30 16:48:59,040 - tasks - ERROR - Configuration validation failed: Missing required configuration(s): GEMINI_API_KEY, INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_BUSINESS_ACCOUNT_ID, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
+2025-10-30 16:49:14,041 - tasks - ERROR - Missing required configuration(s): GEMINI_API_KEY, INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_BUSINESS_ACCOUNT_ID, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
+2025-10-30 16:49:14,066 - tasks - ERROR - Configuration validation failed: Missing required configuration(s): GEMINI_API_KEY, INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_BUSINESS_ACCOUNT_ID, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET

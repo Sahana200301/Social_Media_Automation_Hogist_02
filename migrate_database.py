@@ -1,68 +1,90 @@
-#!/usr/bin/env python3
-"""
-Database migration script to add missing columns to scheduled_posts table
-"""
-
-import sqlite3
+from sqlalchemy import create_engine, text, MetaData, Table, Column, String, DateTime, Boolean, JSON, Text
 import logging
-from pathlib import Path
+from datetime import datetime, timezone
+from config import Config
 
-# Setup logging
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
 
-def migrate_database():
-    """Migrate the existing database to add missing columns"""
-    db_path = "instagram_automation.db"
-    
-    if not Path(db_path).exists():
-        logger.info("Database doesn't exist yet, no migration needed")
-        return
-    
+def run_migrations():
+    """Run database migrations for scheduled_posts"""
     try:
-        conn = sqlite3.connect(db_path)
-        cursor = conn.cursor()
-        
-        # Check if columns exist
-        cursor.execute("PRAGMA table_info(scheduled_posts)")
-        columns = [column[1] for column in cursor.fetchall()]
-        
-        logger.info(f"Existing columns: {columns}")
-        
-        # Add missing columns
-        if 'is_facebook' not in columns:
-            logger.info("Adding is_facebook column...")
-            cursor.execute("ALTER TABLE scheduled_posts ADD COLUMN is_facebook BOOLEAN DEFAULT 0")
-            
-        if 'platforms' not in columns:
-            logger.info("Adding platforms column...")
-            cursor.execute("ALTER TABLE scheduled_posts ADD COLUMN platforms VARCHAR DEFAULT 'Instagram'")
-        
-        # Update existing records to have proper platform values
-        logger.info("Updating existing records...")
-        cursor.execute("""
-            UPDATE scheduled_posts 
-            SET platforms = CASE 
-                WHEN is_facebook = 1 THEN 'Facebook' 
-                ELSE 'Instagram' 
-            END 
-            WHERE platforms IS NULL OR platforms = ''
-        """)
-        
-        conn.commit()
-        logger.info("Database migration completed successfully!")
-        
-        # Verify the migration
-        cursor.execute("PRAGMA table_info(scheduled_posts)")
-        new_columns = [column[1] for column in cursor.fetchall()]
-        logger.info(f"New columns: {new_columns}")
-        
+        # ✅ Connect to the correct DB
+        engine = create_engine(Config.get_sqlite_url())
+        metadata = MetaData()
+
+        # ✅ Define the full schema for new DBs
+        scheduled_posts = Table(
+            'scheduled_posts', metadata,
+            Column('id', String, primary_key=True),
+            Column('media_urls', JSON, nullable=False),
+            Column('media_type', String, nullable=False),
+            Column('caption', Text, nullable=False),
+            Column('scheduled_time', DateTime(timezone=True), nullable=False),
+            Column('username', String, nullable=False),
+            Column('status', String, default='scheduled'),
+            Column('celery_task_id', String, nullable=True),
+            Column('posting_attempt_at', DateTime(timezone=True), nullable=True),
+            Column('error_message', Text, nullable=True),
+            Column('media_id', String, nullable=True),
+            Column('created_at', DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)),
+            Column('updated_at', DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)),
+            Column('cloudinary_public_ids', JSON, nullable=True),
+            Column('is_facebook', Boolean, default=False),
+            Column('platforms', String, default='Instagram'),
+            Column('archived', Boolean, default=False)  # ✅ new archive column
+        )
+
+        # ✅ Create table if not exists
+        metadata.create_all(engine)
+        logger.info("Ensured scheduled_posts table exists")
+
+        # ✅ Run migrations for existing DBs
+        with engine.connect() as conn:
+            # Fetch current column list
+            result = conn.execute(text("PRAGMA table_info(scheduled_posts)"))
+            columns = [row[1] for row in result.fetchall()]
+            logger.info(f"Existing columns: {columns}")
+
+            # Add missing 'platforms' column
+            if 'platforms' not in columns:
+                logger.info("Adding 'platforms' column to scheduled_posts table")
+                conn.execute(text("""
+                    ALTER TABLE scheduled_posts 
+                    ADD COLUMN platforms TEXT DEFAULT 'Instagram'
+                """))
+                conn.commit()
+                logger.info("Added 'platforms' column")
+
+            # Add missing 'archived' column
+            if 'archived' not in columns:
+                logger.info("Adding 'archived' column to scheduled_posts table")
+                conn.execute(text("""
+                    ALTER TABLE scheduled_posts 
+                    ADD COLUMN archived BOOLEAN DEFAULT 0
+                """))
+                conn.commit()
+                logger.info("Added 'archived' column")
+
+            # Update existing records with platform info
+            logger.info("Updating existing records with platform information")
+            conn.execute(text("""
+                UPDATE scheduled_posts 
+                SET platforms = CASE 
+                    WHEN is_facebook = 1 THEN 'Facebook'
+                    ELSE 'Instagram'
+                END
+            """))
+            conn.commit()
+            logger.info("Platform values updated")
+
+        logger.info("🎯 Migrations completed successfully")
+        return True
+
     except Exception as e:
-        logger.error(f"Migration failed: {e}")
-        conn.rollback()
-        raise
-    finally:
-        conn.close()
+        logger.error(f"Error running migrations: {str(e)}", exc_info=True)
+        return False
+
 
 if __name__ == "__main__":
-    migrate_database() 
+    run_migrations()

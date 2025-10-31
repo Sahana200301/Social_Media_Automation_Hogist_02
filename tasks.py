@@ -145,10 +145,10 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
 # Define absolute database path (no matter where you run FastAPI or Celery)
-BASE_DIR = Path(__file__).resolve().parent
-DATABASE_URL = f"sqlite:///{(BASE_DIR / 'instagram_automation.db').as_posix()}"
+#BASE_DIR = Path(__file__).resolve().parent
+#DATABASE_URL = f"sqlite:///{(BASE_DIR / 'instagram_automation.db').as_posix()}"
 
-# Create SQLAlchemy engine and session
+DATABASE_URL = Config.get_sqlite_url()
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
@@ -207,6 +207,7 @@ class ScheduledPost(Base):
     cloudinary_public_ids = Column(JSON, nullable=True)  # Store array of Cloudinary public IDs
     is_facebook = Column(Boolean, default=False)  # New field to distinguish Facebook posts
     platforms = Column(String, default='Instagram')  # New field to show platforms (Instagram, Facebook, or Both)
+    archived = Column(Boolean, default=False)
 
     def to_dict(self):
         return {
@@ -1874,7 +1875,7 @@ def verify_database():
     """Verify database setup and create tables if they don't exist"""
     try:
         # Create engine
-        DATABASE_URL = 'sqlite:///./social_media_assistant'  # <- single source of truth
+        DATABASE_URL = Config.get_sqlite_url()
         engine = create_engine(DATABASE_URL, future=True)
 
         # Create all tables
@@ -1886,7 +1887,6 @@ def verify_database():
         logger.info("Database tables: %s", tables)
 
         if 'scheduled_posts' in tables:
-            # Get column information
             columns = inspector.get_columns('scheduled_posts')
             logger.info("Scheduled posts table columns: %s",
                         [f"{col['name']} ({col['type']})" for col in columns])

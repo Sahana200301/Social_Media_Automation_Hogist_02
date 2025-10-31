@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException, Depends, BackgroundTasks, File, UploadFile, status, Query, Form, Request
+from fastapi import FastAPI, Body, HTTPException, Depends, BackgroundTasks, File, UploadFile, status, Query, Form, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, EmailStr
@@ -153,6 +153,7 @@ async def register(user_data: UserCreate):
     try:
         # Check if user already exists
         existing_user = mongodb.get_user_by_email(user_data.email)
+        print(existing_user)
         if existing_user:
             raise HTTPException(
                 status_code=400,
@@ -1503,8 +1504,12 @@ async def get_posts(db: Session = Depends(get_db)):
 
 
 @app.post("/api/posts")
-async def create_post(post_data: PostCreate, background_tasks: BackgroundTasks, session_id: str = Query(...),
-                      db: Session = Depends(get_db)):
+async def create_post(
+    background_tasks: BackgroundTasks,
+    post_data: PostCreate = Body(...),
+    session_id: str = Query(...),
+    db: Session = Depends(get_db)
+):
     """Create and schedule/post immediately with IST timezone support"""
     try:
         # Step 1: Verify session
@@ -1837,33 +1842,135 @@ async def update_post(post_id: str, post_update: PostUpdate, db: Session = Depen
 
 
 @app.delete("/api/posts/{post_id}")
-async def delete_post(post_id: str, db: Session = Depends(get_db)):
-    """Delete a scheduled post"""
+async def delete_post(
+    post_id: str,
+    session_id: str = Query(...),
+    db: Session = Depends(get_db)
+):
+    """Delete a scheduled/failed/failed_to_enqueue post before it is published"""
     try:
-        post = db.query(ScheduledPost).filter(ScheduledPost.id == post_id).first()
+        # ✅ Verify session
+        user = mongodb.get_user_by_session(session_id)
+        if not user:
+            raise HTTPException(status_code=401, detail="Invalid or expired session")
 
+        # ✅ Find the post
+        post = db.query(ScheduledPost).filter(ScheduledPost.id == post_id).first()
         if not post:
             raise HTTPException(status_code=404, detail="Post not found")
 
-        # Cancel the Celery task if it exists and is still pending
-        if post.celery_task_id and post.status == 'scheduled':
-            from celery_app import celery_app
-            celery_app.control.revoke(post.celery_task_id, terminate=True)
+        # ✅ Allowed deletion statuses
+        allowed_statuses = ["scheduled", "failed", "failed_to_enqueue"]
+        if post.status not in allowed_statuses:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Cannot delete post with status '{post.status}'. "
+                       f"Only {', '.join(allowed_statuses)} posts can be deleted."
+            )
 
+        # ✅ Cancel Celery task if pending
+        if post.celery_task_id:
+            try:
+                from celery_app import celery_app
+                celery_app.control.revoke(post.celery_task_id, terminate=True)
+                logger.info(f"✅ Revoked Celery task {post.celery_task_id} for post {post_id}")
+            except Exception as e:
+                logger.warning(f"⚠️ Could not revoke Celery task for post {post_id}: {e}")
+
+        # ✅ Cleanup Cloudinary media (async)
+        if post.cloudinary_public_ids:
+            try:
+                from tasks import cleanup_cloudinary_media
+                cleanup_cloudinary_media.delay(post.cloudinary_public_ids)
+                logger.info(f"🗑️ Scheduled Cloudinary cleanup for post {post_id}")
+            except Exception as e:
+                logger.warning(f"⚠️ Could not cleanup Cloudinary media for post {post_id}: {e}")
+
+        # ✅ Delete from DB
         db.delete(post)
         db.commit()
 
+        # ✅ Notification
+        try:
+            create_user_notification(
+                str(user["_id"]),
+                "info",
+                f"Post scheduled for {post.scheduled_time.strftime('%B %d, %Y at %I:%M %p')} has been deleted."
+            )
+        except Exception as notif_error:
+            logger.error(f"Failed to create notification: {notif_error}")
+
+        logger.info(f"🗑️ Deleted scheduled post: {post_id}")
         return {
-            "message": "Post deleted successfully",
-            "post_id": post_id,
-            "timestamp": datetime.now(timezone.utc).isoformat()
+            "success": True,
+            "message": f"Post {post_id} deleted successfully",
+            "timestamp": datetime.now(timezone.utc).isoformat(),
         }
 
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error deleting post: {e}")
         db.rollback()
         raise HTTPException(status_code=500, detail=str(e))
 
+@app.put("/api/posts/{post_id}/archive")
+async def archive_post(
+    post_id: str,
+    session_id: str = Query(...),
+    db: Session = Depends(get_db)
+):
+    """Archive a posted post instead of deleting it."""
+    try:
+        # ✅ Verify session
+        user = mongodb.get_user_by_session(session_id)
+        if not user:
+            raise HTTPException(status_code=401, detail="Invalid or expired session")
+
+        # ✅ Get post
+        post = db.query(ScheduledPost).filter(ScheduledPost.id == post_id).first()
+        if not post:
+            raise HTTPException(status_code=404, detail="Post not found")
+
+        # ✅ Allow only 'posted'
+        if post.status != "posted":
+            raise HTTPException(
+                status_code=400,
+                detail=f"Only posts with status 'posted' can be archived. Current status: {post.status}"
+            )
+
+        # ✅ Prevent double archive
+        if post.archived:
+            raise HTTPException(status_code=400, detail="Post already archived.")
+
+        # ✅ Archive it
+        post.archived = True
+        db.commit()
+        db.refresh(post)
+
+        # ✅ Notification
+        try:
+            create_user_notification(
+                str(user["_id"]),
+                "info",
+                f"Post published on {post.scheduled_time.strftime('%B %d, %Y at %I:%M %p')} has been archived."
+            )
+        except Exception as notif_error:
+            logger.error(f"Failed to create notification: {notif_error}")
+
+        logger.info(f"📦 Archived post: {post_id}")
+        return {
+            "success": True,
+            "message": f"Post {post_id} archived successfully",
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error archiving post: {e}")
+        db.rollback()
+        raise HTTPException(status_code=500, detail=str(e))
 
 # Additional utility endpoints
 # Content Calendar Generation
@@ -4444,4 +4551,4 @@ async def test_instagram_connection():
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=9001)

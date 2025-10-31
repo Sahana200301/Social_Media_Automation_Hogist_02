@@ -66295,3 +66295,256 @@ Traceback (most recent call last):
 ValueError: Media file not found: https://res.cloudinary.com/datwmpays/image/upload/v1760869926/instagram_posts/ruhinkzmfhihc3l15jsa.png
 2025-10-27 14:28:43,993 - tasks - INFO - [2025-10-27 08:58:43.993369+00:00] Monitoring scheduled posts...
 2025-10-27 14:28:43,996 - tasks - INFO - [2025-10-27 08:58:43.993369+00:00] Finished monitoring posts.
+2025-10-30 16:48:48,503 - tasks - ERROR - Missing required configuration(s): GEMINI_API_KEY, INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_BUSINESS_ACCOUNT_ID, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
+2025-10-30 16:48:48,504 - tasks - ERROR - Configuration validation failed: Missing required configuration(s): GEMINI_API_KEY, INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_BUSINESS_ACCOUNT_ID, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
+2025-10-30 16:48:48,526 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-30 16:48:48,527 - tasks - WARNING - GEMINI_API_KEY not configured. Caption generation will not work.
+2025-10-30 16:48:48,536 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-30 16:48:48,538 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-30 16:48:48,539 - tasks - INFO - Trying system default DNS
+2025-10-30 16:48:48,551 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-30 16:48:59,039 - tasks - ERROR - Missing required configuration(s): GEMINI_API_KEY, INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_BUSINESS_ACCOUNT_ID, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
+2025-10-30 16:48:59,040 - tasks - ERROR - Configuration validation failed: Missing required configuration(s): GEMINI_API_KEY, INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_BUSINESS_ACCOUNT_ID, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
+2025-10-30 16:48:59,061 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-30 16:48:59,062 - tasks - WARNING - GEMINI_API_KEY not configured. Caption generation will not work.
+2025-10-30 16:48:59,072 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-30 16:48:59,074 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-30 16:48:59,075 - tasks - INFO - Trying system default DNS
+2025-10-30 16:48:59,082 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-30 16:49:14,041 - tasks - ERROR - Missing required configuration(s): GEMINI_API_KEY, INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_BUSINESS_ACCOUNT_ID, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
+2025-10-30 16:49:14,066 - tasks - ERROR - Configuration validation failed: Missing required configuration(s): GEMINI_API_KEY, INSTAGRAM_ACCESS_TOKEN, INSTAGRAM_BUSINESS_ACCOUNT_ID, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET
+2025-10-30 16:49:14,125 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-30 16:49:14,153 - tasks - WARNING - GEMINI_API_KEY not configured. Caption generation will not work.
+2025-10-30 16:49:14,192 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-30 16:49:14,195 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-30 16:49:14,196 - tasks - INFO - Trying system default DNS
+2025-10-30 16:49:14,218 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-30 16:54:29,831 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-30 16:54:29,838 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-30 16:54:29,839 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-30 16:54:29,840 - tasks - INFO - Trying system default DNS
+2025-10-30 16:54:29,856 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-30 16:54:40,105 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-30 16:54:40,113 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-30 16:54:40,114 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-30 16:54:40,115 - tasks - INFO - Trying system default DNS
+2025-10-30 16:54:40,120 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-30 16:54:48,026 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-30 16:54:48,034 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-30 16:54:48,035 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-30 16:54:48,036 - tasks - INFO - Trying system default DNS
+2025-10-30 16:54:48,047 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-30 16:54:49,295 - tasks - INFO - [2025-10-30 11:24:49.295236+00:00] Monitoring scheduled posts...
+2025-10-30 16:54:49,301 - tasks - INFO - [2025-10-30 11:24:49.295236+00:00] Finished monitoring posts.
+2025-10-30 16:59:40,263 - tasks - INFO - [2025-10-30 11:29:40.263998+00:00] Monitoring scheduled posts...
+2025-10-30 16:59:40,267 - tasks - INFO - [2025-10-30 11:29:40.263998+00:00] Finished monitoring posts.
+2025-10-30 17:03:47,548 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-30 17:03:47,559 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-30 17:03:47,561 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-30 17:03:47,562 - tasks - INFO - Trying system default DNS
+2025-10-30 17:03:47,574 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-30 17:04:40,276 - tasks - INFO - [2025-10-30 11:34:40.276045+00:00] Monitoring scheduled posts...
+2025-10-30 17:04:40,285 - tasks - INFO - [2025-10-30 11:34:40.276045+00:00] Finished monitoring posts.
+2025-10-30 17:09:40,280 - tasks - INFO - [2025-10-30 11:39:40.280005+00:00] Monitoring scheduled posts...
+2025-10-30 17:09:40,287 - tasks - INFO - [2025-10-30 11:39:40.280005+00:00] Finished monitoring posts.
+2025-10-30 17:14:39,317 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-30 17:14:39,327 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-30 17:14:39,328 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-30 17:14:39,328 - tasks - INFO - Trying system default DNS
+2025-10-30 17:14:39,346 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-30 17:14:40,266 - tasks - INFO - [2025-10-30 11:44:40.266759+00:00] Monitoring scheduled posts...
+2025-10-30 17:14:41,674 - tasks - INFO - [2025-10-30 11:44:40.266759+00:00] Finished monitoring posts.
+2025-10-30 17:15:23,568 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-30 17:15:23,577 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-30 17:15:23,579 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-30 17:15:23,581 - tasks - INFO - Trying system default DNS
+2025-10-30 17:15:23,630 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-30 17:17:37,984 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-30 17:17:38,043 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-30 17:17:38,051 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-30 17:17:38,504 - tasks - INFO - Trying system default DNS
+2025-10-30 17:17:38,532 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-30 17:19:13,383 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-30 17:19:13,396 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-30 17:19:13,398 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-30 17:19:13,399 - tasks - INFO - Trying system default DNS
+2025-10-30 17:19:13,414 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-30 17:19:37,271 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-30 17:19:37,281 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-30 17:19:37,282 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-30 17:19:37,283 - tasks - INFO - Trying system default DNS
+2025-10-30 17:19:37,290 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-30 17:19:49,573 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-30 17:19:49,580 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-30 17:19:49,581 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-30 17:19:49,582 - tasks - INFO - Trying system default DNS
+2025-10-30 17:19:49,587 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-30 17:30:41,678 - tasks - INFO - Loaded 8 posts from database
+2025-10-31 11:12:34,740 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 11:12:34,789 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 11:12:34,790 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-31 11:12:34,791 - tasks - INFO - Trying system default DNS
+2025-10-31 11:12:34,799 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 11:34:19,026 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 11:34:19,063 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 11:34:19,065 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-31 11:34:19,066 - tasks - INFO - Trying system default DNS
+2025-10-31 11:34:19,081 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 11:34:31,486 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 11:34:31,497 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 11:34:31,499 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-31 11:34:31,500 - tasks - INFO - Trying system default DNS
+2025-10-31 11:34:31,506 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 11:34:46,052 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 11:34:46,062 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 11:34:46,064 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-31 11:34:46,065 - tasks - INFO - Trying system default DNS
+2025-10-31 11:34:46,072 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 11:35:45,585 - tasks - INFO - [2025-10-31 06:05:45.585161+00:00] Monitoring scheduled posts...
+2025-10-31 11:35:45,608 - tasks - INFO - [2025-10-31 06:05:45.585161+00:00] Finished monitoring posts.
+2025-10-31 11:36:08,877 - tasks - INFO - Loaded 8 posts from database
+2025-10-31 11:39:18,705 - tasks - INFO - Loaded 8 posts from database
+2025-10-31 11:40:45,530 - tasks - INFO - [2025-10-31 06:10:45.530481+00:00] Monitoring scheduled posts...
+2025-10-31 11:40:45,538 - tasks - INFO - [2025-10-31 06:10:45.530481+00:00] Finished monitoring posts.
+2025-10-31 11:45:45,530 - tasks - INFO - [2025-10-31 06:15:45.530564+00:00] Monitoring scheduled posts...
+2025-10-31 11:45:45,532 - tasks - INFO - [2025-10-31 06:15:45.530564+00:00] Finished monitoring posts.
+2025-10-31 11:47:31,244 - tasks - INFO - Loaded 8 posts from database
+2025-10-31 11:48:41,939 - tasks - INFO - Loaded 8 posts from database
+2025-10-31 11:50:45,528 - tasks - INFO - [2025-10-31 06:20:45.528885+00:00] Monitoring scheduled posts...
+2025-10-31 11:50:45,532 - tasks - INFO - [2025-10-31 06:20:45.528885+00:00] Finished monitoring posts.
+2025-10-31 11:55:45,531 - tasks - INFO - [2025-10-31 06:25:45.531198+00:00] Monitoring scheduled posts...
+2025-10-31 11:55:45,533 - tasks - INFO - [2025-10-31 06:25:45.531198+00:00] Finished monitoring posts.
+2025-10-31 11:59:04,516 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 11:59:04,635 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 11:59:04,640 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-31 11:59:04,642 - tasks - INFO - Trying system default DNS
+2025-10-31 11:59:04,658 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 11:59:35,882 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 11:59:35,894 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 11:59:35,897 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-31 11:59:35,898 - tasks - INFO - Trying system default DNS
+2025-10-31 11:59:35,904 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 12:00:45,530 - tasks - INFO - [2025-10-31 06:30:45.530515+00:00] Monitoring scheduled posts...
+2025-10-31 12:00:45,532 - tasks - INFO - [2025-10-31 06:30:45.530515+00:00] Finished monitoring posts.
+2025-10-31 12:02:17,649 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 12:02:17,659 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 12:02:17,662 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-31 12:02:17,663 - tasks - INFO - Trying system default DNS
+2025-10-31 12:02:17,692 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 12:05:45,535 - tasks - INFO - [2025-10-31 06:35:45.535494+00:00] Monitoring scheduled posts...
+2025-10-31 12:05:45,541 - tasks - INFO - [2025-10-31 06:35:45.535494+00:00] Finished monitoring posts.
+2025-10-31 12:10:45,535 - tasks - INFO - [2025-10-31 06:40:45.535415+00:00] Monitoring scheduled posts...
+2025-10-31 12:10:45,539 - tasks - INFO - [2025-10-31 06:40:45.535415+00:00] Finished monitoring posts.
+2025-10-31 12:15:45,532 - tasks - INFO - [2025-10-31 06:45:45.532782+00:00] Monitoring scheduled posts...
+2025-10-31 12:15:45,535 - tasks - INFO - [2025-10-31 06:45:45.532782+00:00] Finished monitoring posts.
+2025-10-31 12:32:42,327 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 12:32:42,353 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 12:32:42,356 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-31 12:32:42,357 - tasks - INFO - Trying system default DNS
+2025-10-31 12:32:42,373 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 12:34:58,301 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 12:34:58,316 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 12:34:58,319 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-31 12:34:58,321 - tasks - INFO - Trying system default DNS
+2025-10-31 12:34:58,343 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 12:35:55,256 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 12:35:55,264 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 12:35:55,266 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-31 12:35:55,267 - tasks - INFO - Trying system default DNS
+2025-10-31 12:35:55,279 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 12:41:36,970 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 12:41:36,976 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 12:41:36,977 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-31 12:41:36,978 - tasks - INFO - Trying system default DNS
+2025-10-31 12:41:36,992 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 12:49:47,672 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 12:49:47,789 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 12:49:47,791 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)']
+2025-10-31 12:49:47,792 - tasks - INFO - Trying system default DNS
+2025-10-31 12:49:47,805 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 13:25:03,776 - __main__ - INFO - Database checked — all required tables are ready.
+2025-10-31 13:25:04,243 - __main__ - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 13:25:04,247 - __main__ - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)', 'archived (BOOLEAN)']
+2025-10-31 13:25:04,249 - __main__ - INFO - Trying system default DNS
+2025-10-31 13:25:04,267 - __main__ - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 13:47:24,986 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 13:47:24,995 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 13:47:24,996 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)', 'archived (BOOLEAN)']
+2025-10-31 13:47:24,997 - tasks - INFO - Trying system default DNS
+2025-10-31 13:47:25,006 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 14:24:04,493 - __main__ - INFO - Database checked — all required tables are ready.
+2025-10-31 14:24:04,499 - __main__ - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 14:24:04,501 - __main__ - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)', 'archived (BOOLEAN)']
+2025-10-31 14:24:04,501 - __main__ - INFO - Trying system default DNS
+2025-10-31 14:24:04,515 - __main__ - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 15:29:17,241 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 15:29:17,250 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 15:29:17,251 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)', 'archived (BOOLEAN)']
+2025-10-31 15:29:17,252 - tasks - INFO - Trying system default DNS
+2025-10-31 15:29:17,298 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 15:53:47,862 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 15:53:47,874 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 15:53:47,876 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)', 'archived (BOOLEAN)']
+2025-10-31 15:53:47,877 - tasks - INFO - Trying system default DNS
+2025-10-31 15:53:47,949 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.212.141
+2025-10-31 19:16:51,147 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 19:16:51,156 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 19:16:51,157 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)', 'archived (BOOLEAN)']
+2025-10-31 19:16:51,158 - tasks - INFO - Trying system default DNS
+2025-10-31 19:16:51,177 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.210.141
+2025-10-31 19:17:07,367 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 19:17:07,382 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 19:17:07,385 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)', 'archived (BOOLEAN)']
+2025-10-31 19:17:07,387 - tasks - INFO - Trying system default DNS
+2025-10-31 19:17:07,402 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.210.141
+2025-10-31 19:17:18,732 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 19:17:18,743 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 19:17:18,745 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)', 'archived (BOOLEAN)']
+2025-10-31 19:17:18,746 - tasks - INFO - Trying system default DNS
+2025-10-31 19:17:18,756 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.210.141
+2025-10-31 19:17:31,796 - tasks - INFO - Database checked — all required tables are ready.
+2025-10-31 19:17:31,805 - tasks - INFO - Database tables: ['post_status_history', 'scheduled_posts']
+2025-10-31 19:17:31,807 - tasks - INFO - Scheduled posts table columns: ['id (VARCHAR)', 'media_urls (JSON)', 'media_type (VARCHAR)', 'caption (TEXT)', 'scheduled_time (DATETIME)', 'username (VARCHAR)', 'status (VARCHAR)', 'celery_task_id (VARCHAR)', 'posting_attempt_at (DATETIME)', 'error_message (TEXT)', 'media_id (VARCHAR)', 'created_at (DATETIME)', 'updated_at (DATETIME)', 'cloudinary_public_ids (JSON)', 'is_facebook (BOOLEAN)', 'platforms (VARCHAR)', 'archived (BOOLEAN)']
+2025-10-31 19:17:31,808 - tasks - INFO - Trying system default DNS
+2025-10-31 19:17:31,817 - tasks - INFO - DNS resolution successful with system DNS: graph.facebook.com -> 57.144.210.141
+2025-10-31 19:17:33,070 - tasks - INFO - [2025-10-31 13:47:33.070732+00:00] Monitoring scheduled posts...
+2025-10-31 19:17:33,086 - tasks - INFO - [2025-10-31 13:47:33.070732+00:00] Finished monitoring posts.
+2025-10-31 19:20:42,527 - tasks - INFO - Loaded 0 posts from database
+2025-10-31 19:22:18,979 - tasks - INFO - [2025-10-31 13:52:18.979232+00:00] Monitoring scheduled posts...
+2025-10-31 19:22:18,988 - tasks - INFO - [2025-10-31 13:52:18.979232+00:00] Finished monitoring posts.
+2025-10-31 19:27:18,979 - tasks - INFO - [2025-10-31 13:57:18.979743+00:00] Monitoring scheduled posts...
+2025-10-31 19:27:18,990 - tasks - INFO - [2025-10-31 13:57:18.979743+00:00] Finished monitoring posts.
+2025-10-31 19:30:21,414 - tasks - INFO - Loaded 1 posts from database
+2025-10-31 19:32:18,976 - tasks - INFO - [2025-10-31 14:02:18.976646+00:00] Monitoring scheduled posts...
+2025-10-31 19:32:18,985 - tasks - INFO - [2025-10-31 14:02:18.976646+00:00] Finished monitoring posts.
+2025-10-31 19:37:18,979 - tasks - INFO - [2025-10-31 14:07:18.979037+00:00] Monitoring scheduled posts...
+2025-10-31 19:37:18,985 - tasks - INFO - [2025-10-31 14:07:18.979037+00:00] Finished monitoring posts.
+2025-10-31 19:42:18,984 - tasks - INFO - [2025-10-31 14:12:18.983298+00:00] Monitoring scheduled posts...
+2025-10-31 19:42:18,991 - tasks - INFO - [2025-10-31 14:12:18.983298+00:00] Finished monitoring posts.
+2025-10-31 19:47:18,978 - tasks - INFO - [2025-10-31 14:17:18.978829+00:00] Monitoring scheduled posts...
+2025-10-31 19:47:18,987 - tasks - INFO - [2025-10-31 14:17:18.978829+00:00] Finished monitoring posts.
+2025-10-31 19:52:18,979 - tasks - INFO - [2025-10-31 14:22:18.979486+00:00] Monitoring scheduled posts...
+2025-10-31 19:52:18,982 - tasks - INFO - [2025-10-31 14:22:18.979486+00:00] Finished monitoring posts.
+2025-10-31 19:57:18,978 - tasks - INFO - [2025-10-31 14:27:18.978193+00:00] Monitoring scheduled posts...
+2025-10-31 19:57:18,982 - tasks - INFO - [2025-10-31 14:27:18.978193+00:00] Finished monitoring posts.
+2025-10-31 20:02:18,977 - tasks - INFO - [2025-10-31 14:32:18.977433+00:00] Monitoring scheduled posts...
+2025-10-31 20:02:18,981 - tasks - INFO - [2025-10-31 14:32:18.977433+00:00] Finished monitoring posts.
+2025-10-31 20:07:18,981 - tasks - INFO - [2025-10-31 14:37:18.981684+00:00] Monitoring scheduled posts...
+2025-10-31 20:07:18,985 - tasks - INFO - [2025-10-31 14:37:18.981684+00:00] Finished monitoring posts.
+2025-10-31 20:12:18,979 - tasks - INFO - [2025-10-31 14:42:18.979318+00:00] Monitoring scheduled posts...
+2025-10-31 20:12:18,983 - tasks - INFO - [2025-10-31 14:42:18.979318+00:00] Finished monitoring posts.
+2025-10-31 20:17:18,981 - tasks - INFO - [2025-10-31 14:47:18.981888+00:00] Monitoring scheduled posts...
+2025-10-31 20:17:18,984 - tasks - INFO - [2025-10-31 14:47:18.981888+00:00] Finished monitoring posts.
+2025-10-31 20:22:18,982 - tasks - INFO - [2025-10-31 14:52:18.981168+00:00] Monitoring scheduled posts...
+2025-10-31 20:22:18,986 - tasks - INFO - [2025-10-31 14:52:18.981168+00:00] Finished monitoring posts.
+2025-10-31 20:27:18,978 - tasks - INFO - [2025-10-31 14:57:18.978130+00:00] Monitoring scheduled posts...
+2025-10-31 20:27:18,981 - tasks - INFO - [2025-10-31 14:57:18.978130+00:00] Finished monitoring posts.
+2025-10-31 20:28:04,557 - tasks - WARNING - Failed to delete media 62df911af04043ac964307f7f451e707 from Cloudinary: {'result': 'not found'}
+2025-10-31 20:32:06,046 - tasks - INFO - Loaded 0 posts from database
+2025-10-31 20:32:14,504 - tasks - INFO - Loaded 0 posts from database
+2025-10-31 20:32:18,980 - tasks - INFO - [2025-10-31 15:02:18.980608+00:00] Monitoring scheduled posts...
+2025-10-31 20:32:18,986 - tasks - INFO - [2025-10-31 15:02:18.980608+00:00] Finished monitoring posts.
+2025-10-31 20:37:18,981 - tasks - INFO - [2025-10-31 15:07:18.981559+00:00] Monitoring scheduled posts...
+2025-10-31 20:37:18,983 - tasks - INFO - [2025-10-31 15:07:18.981559+00:00] Finished monitoring posts.
+2025-10-31 20:42:18,983 - tasks - INFO - [2025-10-31 15:12:18.983192+00:00] Monitoring scheduled posts...
+2025-10-31 20:42:18,986 - tasks - INFO - [2025-10-31 15:12:18.983192+00:00] Finished monitoring posts.
